@@ -37,6 +37,8 @@ Willy Firmware V3 was rebuilt specifically for the LILYGO T-Embed CC1101 platfor
 - **T-Embed CC1101 Plus support:** Supports the additional nRF24 2.4 GHz radio available on the Plus model.
 - **Flipper Zero file compatibility:** Uses Flipper Zero-compatible Sub-GHz and Infrared file formats, allowing compatible files to be saved, loaded, exchanged and reused between devices.
 - **SD Card support:** Captured signals and compatible files can be stored and accessed directly from the device.
+- **MP3 playback:** Plays music from the SD card through the integrated speaker, with playback controls and volume adjustment.
+- **Key Decoder:** Provides an interactive key-blade editor with brand-specific profiles and SD card saving.
 - **Actively developed:** New applications, protocols, improvements and fixes are regularly added.
 
 ---
@@ -72,6 +74,8 @@ Willy Firmware V3 is designed specifically for the LILYGO T-Embed CC1101 and T-E
   <a href="#nfc">📱 NFC</a> |
   <a href="#bad_usb">⌨️ Bad USB</a> |
   <a href="#nrf24">🛰️ nRF24</a> |
+  <a href="#music_player">🎵 Music Player</a> |
+  <a href="#key_decoder">🔑 Key Decoder</a> |
   <a href="#settings">⚙️ Settings</a>
 </h3>
 
@@ -1195,6 +1199,110 @@ This provides several configurable RF transmission patterns for controlled 2.4 G
 
 -----
 
+### 🎵 Music Player<a id="music_player"></a>
+
+**Music Player** plays MP3 files stored on the SD card through the T-Embed's integrated speaker.
+
+Music files are accessed from the **`/music`** folder. Subfolders can be browsed directly from the device, and the MP3 files in the selected folder form the current playlist.
+
+The player displays the selected filename, elapsed time, total duration and playback progress. 
+
+Available playback controls include:
+
+- **Play / Pause**
+- **Previous**
+- **Next**
+- **Volume**
+
+Playlist navigation wraps between the first and last track, and playback automatically advances to the next track when a song ends.
+
+### Supported format
+
+- MP3 (`.mp3`)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/h-RAT/Willy_Firmware_V3_T-Embed_CC1101/refs/heads/main/Image/Music_Player.png" width="700">
+</p>
+
+<br>
+
+-----
+
+### 🔑 Key Decoder<a id="key_decoder"></a>
+
+**Key Decoder** provides an interactive visual representation of mechanical key blades based on manually entered cut or disc values.
+
+A **brand** and its available **outline** can be selected directly from the interface. The selected profile determines the number of editable positions and the values available for each position.
+
+The blade is updated in real time as values are changed using the rotary encoder. Supported profiles include single-sided keys, double-sided keys and disc-detainer keys with up to **11 discs**.
+
+The editor displays only the positions required by the selected profile. Turn the encoder to select a position, press it to edit the value, then press again to confirm.
+
+Configured keys can be saved to the SD card as **`.key` files** using the integrated on-screen keyboard.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/h-RAT/Willy_Firmware_V3_T-Embed_CC1101/refs/heads/main/Image/Key_Decoder_Config.png" width="49%" alt="Key Decoder brand and outline selection - screenshot placeholder">
+  <img src="https://raw.githubusercontent.com/h-RAT/Willy_Firmware_V3_T-Embed_CC1101/refs/heads/main/Image/Key_Decoder.png" width="49%" alt="Key Decoder blade editor - screenshot placeholder">
+</p>
+
+<br>
+
+### Supported brands and outlines
+
+<details>
+<summary><b>Show supported key brands and outlines</b></summary>
+
+<br>
+
+- **Abloy Classic** - 7 disks, 9 disks, 11 disks
+- **Abloy High Profile** - 7 disks, 9 disks, 11 disks
+- **ABUS** - 5 pins
+- **ABUS Small Round Bow** - 4 pins, 5 pins
+- **ABUS Small Square Bow** - 4 pins, 5 pins
+- **American** - 5 pins, 6 pins
+- **Arrow** - 6 pins / A, 7 pins / A
+- **ASSA** - 5 pins, 6 pins, 7 pins
+- **Best** - 6 pins / A2, 7 pins / A2
+- **Buick** - 10 cuts / B102
+- **Chevy** - 10 cuts / B102
+- **Chrysler** - 8 cuts / Y159
+- **Corbin Russwin** - 5 pins / RU45, 6 pins / CX6A
+- **Dodge** - 8 cuts / Y159
+- **Eagle** - 6 pins / A, 7 pins / A
+- **Falcon** - 6 pins / A, 7 pins / A
+- **Ford** - 8 cuts / H75
+- **GMC** - 10 cuts / B102
+- **GMS** - 6 pins / A, 7 pins / A
+- **Jeep** - 8 cuts / Y159
+- **Kawasaki** - 6 cuts / KA14
+- **KSP** - 6 pins / A, 7 pins / A
+- **Kwikset** - 5 pins
+- **Lincoln** - 8 cuts / H75
+- **Lockwood** - 5 pins / LW4, 6 pins / LW5
+- **Master** - 4 pins, 5 pins, 6 pins
+- **Medeco Biaxial** - 6 pins
+- **Mercury** - 8 cuts / H75
+- **National** - 5 pins / D8775
+- **Oldsmobile** - 10 cuts / B102
+- **Plymouth** - 8 cuts / Y159
+- **Pontiac** - 10 cuts / B102
+- **RV** - 5 cuts
+- **Sargent** - 5 pins / LA, 6 pins / LA
+- **Schlage** - 5 pins / SC1, 6 pins / SC4
+- **Suzuki** - 7 cuts / SUZ18
+- **Titan** - 5 pins
+- **Weiser** - 5 pins / WR5, 6 pins / WR3
+- **Weslock** - 5 pins
+- **Yale** - 5 pins / Y1, 6 pins / Y2
+- **Yale Small** - 4 pins, 5 pins
+- **Yamaha** - 7 cuts / YM63
+
+</details>
+
+<br>
+
+-----
+
 ### ⚙️ Settings<a id="settings"></a>
 
 <p align="center">
@@ -1342,6 +1450,8 @@ Compared with V2, V3 introduces or improves:
 - Improved graphical interface
 - Rotary encoder navigation
 - Improved SD card integration
+- MP3 playback through the integrated speaker
+- Interactive Key Decoder with brand-specific profiles
 - Expanded Sub-GHz protocol support
 - Persistent device and interface settings
 - Improved hardware and shared SPI management
